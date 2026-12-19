@@ -4,36 +4,27 @@ The CrewAI Flow behind `server.py`. The Flask route `POST /api/recommendations` 
 
 ## Installation
 
-Ensure you have Python >=3.10 <=3.13 installed on your system. This project uses [UV](https://docs.astral.sh/uv/) for dependency management and package handling, offering a seamless setup and execution experience.
-
-First, if you haven't already, install uv:
+Use Python 3.10 to 3.13 (`pyproject.toml`: `>=3.10,<3.14`). The flow's dependencies are in the root `requirements.txt`, so there is no separate `crewai install` step. From the repo root:
 
 ```bash
-pip install uv
+pip install -r requirements.txt
 ```
 
-Next, navigate to your project directory and install the dependencies:
+### API keys
 
-(Optional) Lock the dependencies and install them by using the CLI command:
-```bash
-crewai install
-```
-
-### Customizing
-
-**Add your `OPENAI_API_KEY` into the `.env` file**
+None. The flow makes no LLM call: text search is BM25, and image search uses the `multi2vec-clip` container from the root `docker-weaviate/`, which runs CLIP locally. `.env.example` and the `X-OpenAI-Api-Key` header in the Weaviate scripts are placeholders.
 
 ## Running the Project
 
-To kickstart your crew of AI agents and begin task execution, run this from the root folder of your project:
+Run the Flask server from the repo root (port 5111):
 
 ```bash
-crewai run
+python server.py
 ```
 
-This command initializes the movie_recommendations Crew, assembling the agents and assigning them tasks as defined in your configuration.
+`crewai run` does not work in this folder. `pyproject.toml` has no `[tool.crewai]` section, so crewai-cli treats it as a crew and runs a `run_crew` script that does not exist. `kickoff()` also needs both arguments and imports `backend.*`, which only resolves from the repo root.
 
-This example, unmodified, will run the create a `report.md` file with the output of a research on LLMs in the root folder.
+See the root [README](../../README.md) for the full setup (Weaviate, data load, frontend).
 
 ## What the flow does
 
